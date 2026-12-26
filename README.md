@@ -2,7 +2,7 @@
 
 ![React 19 + TS](https://img.shields.io/badge/React-19%20%2B%20TS-61DAFB?logo=react&logoColor=black) ![Coverage](https://img.shields.io/badge/coverage-97.7%25-brightgreen) ![Runtime](https://img.shields.io/badge/runtime-MFE%20Remote%20%C2%B7%20SWS%20v3-6E56CF) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-Independently deployable **@module-federation/vite** remote (`mf_inventory`) serving the **Materials Vault** (and future Slice 14 **Procurement**) inside the Rivendell Forge Staff Console (`rivendell-forge-web`).
+Independently deployable **@module-federation/vite** remote (`mf_inventory`) serving the **Materials Vault** (and future Slice 19 **Procurement**) inside the Rivendell Forge Staff Console (`rivendell-forge-web`).
 
 ## Exposed Federated Modules
 
@@ -20,5 +20,5 @@ make test           # vitest run (with mocked forge_shell/* SDK)
 make coverage       # vitest run --coverage (HTML + LCOV)
 make build          # Production federated ESM build (/mf/inventory/remoteEntry.js)
 make dev            # Standalone dev server on :5174 proxying /v1/* -> :8080
-make build-image    # Build self-contained static Caddy OCI image
+make build-image    # Build self-contained rootless static-web-server v3 OCI image
 ```

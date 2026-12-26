@@ -29,3 +29,6 @@ Chronological record of completed slices, refactors, verification results, and m
 ### Metrics & Verification
 - **Tests & Coverage (`make coverage`):** **5/5** unit tests passing; **97.57%** line/statement coverage (93.27% branches); max source file **262 LOC** (`src/pages/MaterialsPage.tsx`).
 - **OCI Image & Runtime:** **9.84 MB** OCI image (~9.9 MB RAM); verified `no-cache` on `/mf/inventory/remoteEntry.js`, `immutable` on hashed JS/CSS, `404` on missing chunks, `/readyz` OK, and graceful stop/restart failure isolation with zero Host rebuild.
+
+### Post-E2E Browser Regression Fix
+- Updated `src/styles/remote.css` to `@import "tailwindcss/utilities" layer(utilities);` and wired `src/contracts/mfe-css-layers.ts` (`mfeCssLayersPlugin`) in `vite.config.ts` and `Makefile` `gen-contracts` so remote Tailwind v4 utilities never override Host or sibling MFE responsive `@media` rules (`97.7%` coverage, verified live in headless Chrome).
