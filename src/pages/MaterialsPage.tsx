@@ -12,7 +12,7 @@ import {
 } from "../api/materialsClient";
 import { CreateMaterialModal } from "../features/materials/CreateMaterialModal";
 import { MaterialCard } from "../features/materials/MaterialCard";
-import { MaterialDetailDrawer } from "../features/materials/MaterialDetailDrawer";
+import { MaterialDetailModal } from "../features/materials/MaterialDetailModal";
 import { MaterialFilters } from "../features/materials/MaterialFilters";
 import { ReservationsTable } from "../features/materials/ReservationsTable";
 
@@ -142,7 +142,7 @@ export function MaterialsPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold tracking-widest text-ember-400 uppercase">
-            Raw Stock Ledger · Swift + gRPC
+            Raw Stock Ledger
           </p>
           <h2 className="mt-1 font-display text-3xl font-semibold tracking-wide text-mithril-50">
             Materials Vault
@@ -250,7 +250,7 @@ export function MaterialsPage() {
         <CreateMaterialModal onClose={() => setShowCreate(false)} />
       )}
       {selectedMaterial && (
-        <MaterialDetailDrawer
+        <MaterialDetailModal
           material={selectedMaterial}
           onClose={() => setSelectedMaterial(null)}
         />

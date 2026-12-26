@@ -4,6 +4,20 @@ Chronological record of completed slices, refactors, verification results, and m
 
 ---
 
+## 2026-12-26 — Slice 10 Wave 3: Centered `MaterialDetailModal`, Eyebrow Copy & Standalone BFF/CSRF Parity
+
+### Summary of Changes
+- Synced Shell SDK v1 contracts (`make gen-contracts`) picking up `--color-mithril-400`, upgraded `ModalShellProps` (`size`, `titleAdornment`, `variant`), and removed `DrawerShell`.
+- Replaced `MaterialDetailDrawer` with centered two-column `MaterialDetailModal` (`ModalShell` `size="detail"` + `titleAdornment`, `lg:grid-cols-[1.35fr_1fr]`): left column shows 3-card stock strip, notes, and staff `Stock Movement Ledger`; right column renders extracted `StockAdjustmentPanel` (SRP) for managers or a balanced read-only `Vault Summary` panel for patrons/smiths.
+- Updated `MaterialsPage` to mount `MaterialDetailModal` and trimmed the page eyebrow copy from `"Raw Stock Ledger · Swift + gRPC"` to `"Raw Stock Ledger"`.
+- Removed `DrawerShell` from `src/dev/shellStubs.tsx` and `src/test/shellMocks.tsx`, upgraded both `ModalShell` implementations (`size`, `titleAdornment`, `variant`, Escape-key and backdrop dismissal), and mirrored Host BFF/CSRF middleware (`credentials: "same-origin"` + `X-Forge-CSRF: 1` on mutating HTTP methods).
+
+### Metrics & Verification
+- **Checks:** `make typecheck`, `make lint`, `make coverage`, and `make build` all passed; zero `DrawerShell` references remain in `src/`.
+- **Tests & Coverage:** **6/6** unit tests passing; **97.74%** line/statement coverage (93.49% branches); max non-test file **262 LOC** (`src/pages/MaterialsPage.tsx`; `MaterialDetailModal.tsx` 217 LOC, `StockAdjustmentPanel.tsx` 120 LOC).
+
+---
+
 ## 2026-12-24 — Slice 7.2: Pilot Inventory Microfrontend Remote (`mf_inventory`)
 
 ### Summary of Changes

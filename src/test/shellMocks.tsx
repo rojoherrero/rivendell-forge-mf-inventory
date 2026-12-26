@@ -1,11 +1,21 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import createClient, { type Client, type ClientOptions, type Middleware } from "openapi-fetch";
 import type { AuthContextValue, AuthUser, Role } from "forge_shell/auth";
 import type { ApiErrorInfo } from "forge_shell/api";
 import type { ToastContextValue, ToastTone } from "forge_shell/toast";
-import type { DrawerShellProps, ModalShellProps } from "forge_shell/ui";
+import type { ModalShellProps } from "forge_shell/ui";
 
 export const ALL_ROLES: Role[] = ["steward", "master_smith", "smith", "patron"];
+
+const CSRF_HEADER = "X-Forge-CSRF";
+const CSRF_VALUE = "1";
+const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 let currentTestUser: AuthUser | null = {
   id: "11111111-1111-1111-1111-111111111111",
@@ -77,24 +87,33 @@ export function getApiOrigin(): string {
   return "http://localhost:8080";
 }
 
-const noopMiddleware: Middleware = {
+const authMiddleware: Middleware = {
   onRequest({ request }) {
+    if (
+      MUTATING_METHODS.has(request.method.toUpperCase()) &&
+      !request.headers.has(CSRF_HEADER)
+    ) {
+      request.headers.set(CSRF_HEADER, CSRF_VALUE);
+    }
     return request;
   },
 };
 
 export function getAuthMiddleware(): Middleware {
-  return noopMiddleware;
+  return authMiddleware;
 }
 
 export function createAuthenticatedClient<Paths extends object>(
   options?: Omit<ClientOptions, "baseUrl">,
 ): Client<Paths> {
-  return createClient<Paths>({
+  const client = createClient<Paths>({
     baseUrl: getApiOrigin(),
+    credentials: "same-origin",
     fetch: (req) => globalThis.fetch(req),
     ...options,
   });
+  client.use(authMiddleware);
+  return client;
 }
 
 export function extractApiError(
@@ -115,39 +134,45 @@ export function extractApiError(
 export function ModalShell({
   ariaLabel,
   title,
+  titleAdornment,
   subtitle,
+  size = "md",
+  variant = "default",
   onClose,
   children,
 }: ModalShellProps): ReactNode {
-  return (
-    <div role="dialog" aria-modal="true" aria-label={ariaLabel}>
-      <h3>{title}</h3>
-      {subtitle && <p>{subtitle}</p>}
-      <button type="button" onClick={onClose} aria-label="Close modal">
-        Close
-      </button>
-      {children}
-    </div>
-  );
-}
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
 
-export function DrawerShell({
-  ariaLabel,
-  title,
-  titleAdornment,
-  subtitle,
-  onClose,
-  children,
-}: DrawerShellProps): ReactNode {
   return (
-    <div role="dialog" aria-modal="true" aria-label={ariaLabel}>
-      <h2>{title}</h2>
-      {titleAdornment}
-      {subtitle && <p>{subtitle}</p>}
-      <button type="button" onClick={onClose} aria-label="Close drawer">
-        Close
-      </button>
-      {children}
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={ariaLabel}
+      data-size={size}
+      data-variant={variant}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <div>
+        <h3>{title}</h3>
+        {titleAdornment}
+        {subtitle && <p>{subtitle}</p>}
+        <button type="button" onClick={onClose} aria-label="Close modal">
+          Close
+        </button>
+        {children}
+      </div>
     </div>
   );
 }
