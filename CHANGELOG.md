@@ -1,4 +1,4 @@
-# Work Log — `rivendell-forge-mf-inventory`
+# Changelog — `rivendell-forge-mf-inventory`
 
 Chronological record of completed slices, refactors, verification results, and metrics for the Inventory Microfrontend Remote (React 19 + TypeScript + Vite Module Federation).
 

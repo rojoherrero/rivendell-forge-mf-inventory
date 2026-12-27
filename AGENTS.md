@@ -1,6 +1,6 @@
 # Engineering Guidelines — `rivendell-forge-mf-inventory`
 
-Inventory Microfrontend Remote (`mf_inventory`) for **The Forge of Rivendell**, routed at `/mf/inventory/*` behind the `:8080` gateway per [ADR 0013](../rivendell-forge-docs/docs/adr/0013-microfrontends-architecture.md) and [Spec 007](../rivendell-forge-docs/specs/007-microfrontends.md).
+Inventory Microfrontend Remote (`mf_inventory`) for **The Forge of Rivendell**, routed at `/mf/inventory/*` behind the `:8080` gateway per [ADR 0013](../rivendell-forge-docs/adr/0013-microfrontends-architecture.md) and [Spec 007](../rivendell-forge-docs/specs/007-microfrontends.md).
 
 ## Architectural Rules
 
