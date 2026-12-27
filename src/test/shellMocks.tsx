@@ -65,7 +65,7 @@ export function MockToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div aria-live="polite">
         {toasts.map((t) => (
-          <div key={t.id} role="status">
+          <div key={t.id} role="status" data-tone={t.tone}>
             <p>{t.title}</p>
             {t.description && <p>{t.description}</p>}
           </div>

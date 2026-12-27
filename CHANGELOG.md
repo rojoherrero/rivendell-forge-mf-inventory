@@ -4,6 +4,21 @@ Chronological record of completed slices, refactors, verification results, and m
 
 ---
 
+## 2026-12-27 — Slice 11 Wave 3: StrykerJS Mutation Testing Gate (`mf_inventory`)
+
+### Summary of Changes
+- Added `@stryker-mutator/core@10.2.0` and `@stryker-mutator/vitest-runner@10.2.0`, wired `mutants` and `mutants:diff` npm scripts and `Makefile` targets (`MUTATION_MIN_SCORE ?= 85`, automated README mutation badge via `update-mutation-badge.sh`), and synced `src/contracts/stryker-jsx-ignorer.mjs` in `make gen-contracts`.
+- Created `stryker.config.mjs` targeting `MaterialsPage.tsx`, `CreateMaterialModal.tsx`, `StockAdjustmentPanel.tsx`, and `MaterialDetailModal.tsx` with Vitest `perTest` coverage analysis, `jsx-ui-attributes` ignorer, bounded worker concurrency (`concurrency: 4`), and `thresholds: { high: 90, low: 85, break: 85 }`.
+- Excluded `reports/` and `.stryker-tmp/` from ESLint, `.gitignore`, and `.containerignore` (plus `stryker.config.mjs` in `.containerignore`), added the `![Mutation]` badge and commands to `README.md`, and exposed `data-tone` on `MockToastProvider` for toast assertions.
+- Split and expanded Vitest suites into focused SRP test files (`CreateMaterialModal.test.tsx`, `StockAdjustmentPanel.test.tsx`, `MaterialDetailModal.test.tsx`, `MaterialsPage.test.tsx`, and trimmed `materials.test.tsx`), killing baseline surviving/uncovered mutants across form payloads, trimming, pending/retry states, fallback errors, cache invalidation, RBAC tab/fetch gating, search, and modal lifecycle.
+
+### Metrics & Verification
+- **Mutation Score (`make mutants`):** Improved from **51.82%** baseline (`142` killed, `0` timeout, `124` survived, `8` noCoverage) to **98.18%** (`269` killed, `0` timeout, `5` survived, `0` noCoverage, `24` ignored); README badge updated to `98.2%` (`brightgreen`).
+- **Tests & Coverage (`make coverage`):** **14/14** unit tests passing across 5 test files; **100.0%** line/statement/function coverage (`98.57%` branches); max modified/created file **242 LOC** (`src/pages/MaterialsPage.test.tsx`).
+- **Checks:** `make gen-contracts`, `make typecheck`, `make lint`, `make test`, `make coverage`, `make mutants`, `make mutants-diff`, `make build`, and `make build-image` (`localhost/rivendell-forge-mf-inventory:local`) all passed.
+
+---
+
 ## 2026-12-26 — Slice 10 Wave 3: Centered `MaterialDetailModal`, Eyebrow Copy & Standalone BFF/CSRF Parity
 
 ### Summary of Changes
